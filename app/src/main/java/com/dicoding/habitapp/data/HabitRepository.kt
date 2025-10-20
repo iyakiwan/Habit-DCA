@@ -2,12 +2,37 @@ package com.dicoding.habitapp.data
 
 import android.content.Context
 import androidx.lifecycle.LiveData
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
 import androidx.paging.PagingData
+import androidx.paging.liveData
 import com.dicoding.habitapp.utils.HabitSortType
+import com.dicoding.habitapp.utils.SortUtils
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 class HabitRepository(private val habitDao: HabitDao, private val executor: ExecutorService) {
+
+    //TODO 4 : Use SortUtils.getSortedQuery to create sortable query and build paged list
+    fun getHabits(sortType: HabitSortType): LiveData<PagingData<Habit>> = Pager(
+        config = PagingConfig(
+            pageSize = PAGE_SIZE,
+            enablePlaceholders = PLACEHOLDERS,
+        ),
+        pagingSourceFactory = { habitDao.getHabits(SortUtils.getSortedQuery(sortType)) }
+    ).liveData
+
+    //TODO 5 : Complete other function inside repository
+    fun getHabitById(habitId: Int): LiveData<Habit> = habitDao.getHabitById(habitId)
+
+    fun insertHabit(newHabit: Habit) = habitDao.insertHabit(newHabit)
+
+    fun deleteHabit(habit: Habit) = executor.execute {
+        habitDao.deleteHabit(habit)
+    }
+
+    fun getRandomHabitByPriorityLevel(level: String): LiveData<Habit> =
+        habitDao.getRandomHabitByPriorityLevel(level)
 
     companion object {
         const val PAGE_SIZE = 30
@@ -29,29 +54,5 @@ class HabitRepository(private val habitDao: HabitDao, private val executor: Exec
             }
 
         }
-    }
-
-    //TODO 4 : Use SortUtils.getSortedQuery to create sortable query and build paged list
-    fun getHabits(sortType: HabitSortType): LiveData<PagingData<Habit>> {
-        throw NotImplementedError("Not yet implemented")
-    }
-
-    //TODO 5 : Complete other function inside repository
-    fun getHabitById(habitId: Int): LiveData<Habit> {
-        throw NotImplementedError("Not yet implemented")
-    }
-
-    fun insertHabit(newHabit: Habit) {
-        throw NotImplementedError("Not yet implemented")
-    }
-
-    fun deleteHabit(habit: Habit) {
-        executor.execute {
-            habitDao.deleteHabit(habit)
-        }
-    }
-
-    fun getRandomHabitByPriorityLevel(level: String): LiveData<Habit> {
-        throw NotImplementedError("Not yet implemented")
     }
 }
