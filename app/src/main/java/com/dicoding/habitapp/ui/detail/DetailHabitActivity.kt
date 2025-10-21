@@ -14,6 +14,7 @@ import com.dicoding.habitapp.ui.ViewModelFactory
 import com.dicoding.habitapp.ui.countdown.CountDownActivity
 import com.dicoding.habitapp.utils.HABIT
 import com.dicoding.habitapp.utils.HABIT_ID
+import com.dicoding.habitapp.utils.ZERO
 import com.google.android.material.appbar.CollapsingToolbarLayout
 
 class DetailHabitActivity : AppCompatActivity() {
@@ -28,10 +29,10 @@ class DetailHabitActivity : AppCompatActivity() {
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        val habitId = intent.getIntExtra(HABIT_ID, 0)
+        val habitId = intent.getIntExtra(HABIT_ID, ZERO)
 
         val factory = ViewModelFactory.getInstance(this)
-        viewModel = ViewModelProvider(this, factory).get(DetailHabitViewModel::class.java)
+        viewModel = ViewModelProvider(this, factory)[DetailHabitViewModel::class.java]
 
         viewModel.start(habitId)
         viewModel.habit.observe(this) { habit ->
@@ -46,11 +47,13 @@ class DetailHabitActivity : AppCompatActivity() {
                             ContextCompat.getColor(this, R.color.red)
                         )
                     }
+
                     resources.getStringArray(R.array.priority_level)[1] -> {
                         findViewById<View>(R.id.detail_priority_level).setBackgroundColor(
                             ContextCompat.getColor(this, R.color.yellow)
                         )
                     }
+
                     else -> {
                         findViewById<View>(R.id.detail_priority_level).setBackgroundColor(
                             ContextCompat.getColor(this, R.color.green)

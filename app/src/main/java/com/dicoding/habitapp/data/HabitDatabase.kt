@@ -91,6 +91,5 @@ abstract class HabitDatabase : RoomDatabase() {
             }
             return null
         }
-
     }
 }

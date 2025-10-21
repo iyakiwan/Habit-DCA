@@ -21,8 +21,8 @@ class HabitListViewModel(private val habitRepository: HabitRepository) : ViewMod
         habitRepository.getHabits(it)
     }.cachedIn(viewModelScope)
 
-    private val _snackbarText = MutableLiveData<Event<Int>>()
-    val snackbarText: LiveData<Event<Int>> = _snackbarText
+    private val _snackBarText = MutableLiveData<Event<Int>>()
+    val snackBarText: LiveData<Event<Int>> = _snackBarText
 
     private val _undo = MutableLiveData<Event<Habit>>()
     val undo: LiveData<Event<Habit>> = _undo
@@ -37,7 +37,7 @@ class HabitListViewModel(private val habitRepository: HabitRepository) : ViewMod
 
     fun deleteHabit(habit: Habit) {
         habitRepository.deleteHabit(habit)
-        _snackbarText.value = Event(R.string.habit_deleted)
+        _snackBarText.value = Event(R.string.habit_deleted)
         _undo.value = Event(habit)
     }
 

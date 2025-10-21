@@ -7,8 +7,12 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.preference.ListPreference
 import androidx.preference.PreferenceFragmentCompat
 import com.dicoding.habitapp.R
+import com.dicoding.habitapp.utils.ANDROID_13_API
+import com.dicoding.habitapp.utils.PreferenceTheme.THEME_OFF
+import com.dicoding.habitapp.utils.PreferenceTheme.THEME_ON
 
 class SettingsActivity : AppCompatActivity() {
 
@@ -38,7 +42,7 @@ class SettingsActivity : AppCompatActivity() {
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        if (Build.VERSION.SDK_INT > 32) {
+        if (Build.VERSION.SDK_INT >= ANDROID_13_API) {
             requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
@@ -48,6 +52,14 @@ class SettingsActivity : AppCompatActivity() {
             setPreferencesFromResource(R.xml.root_preferences, rootKey)
 
             //TODO 11 : Update theme based on value in ListPreference
+            val themePref = findPreference<ListPreference>(getString(R.string.pref_key_dark))
+            themePref?.setOnPreferenceChangeListener { _, newValue ->
+                when(newValue){
+                    THEME_ON -> updateTheme(AppCompatDelegate.MODE_NIGHT_YES)
+                    THEME_OFF -> updateTheme(AppCompatDelegate.MODE_NIGHT_NO)
+                    else -> updateTheme(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
+                }
+            }
         }
 
         private fun updateTheme(mode: Int): Boolean {

@@ -12,18 +12,6 @@ import com.dicoding.habitapp.ui.list.HabitListViewModel
 class ViewModelFactory private constructor(private val habitRepository: HabitRepository) :
     ViewModelProvider.Factory{
 
-    companion object {
-        @Volatile
-        private var instance: ViewModelFactory? = null
-
-        fun getInstance(context: Context): ViewModelFactory =
-            instance ?: synchronized(this) {
-                instance ?: ViewModelFactory(
-                    HabitRepository.getInstance(context)
-                )
-            }
-    }
-
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T =
         when {
@@ -41,4 +29,16 @@ class ViewModelFactory private constructor(private val habitRepository: HabitRep
             }
             else -> throw Throwable("Unknown ViewModel class: " + modelClass.name)
         }
+
+    companion object {
+        @Volatile
+        private var instance: ViewModelFactory? = null
+
+        fun getInstance(context: Context): ViewModelFactory =
+            instance ?: synchronized(this) {
+                instance ?: ViewModelFactory(
+                    HabitRepository.getInstance(context)
+                )
+            }
+    }
 }

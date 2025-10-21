@@ -48,6 +48,7 @@
     <string name="low">Low</string>
 
     <!-- Count Down-->
+    <string name="title_count_down">Count Down</string>
     <string name="start">Start</string>
     <string name="stop">Stop</string>
     <string name="open_count_down">Open Count Down</string>
