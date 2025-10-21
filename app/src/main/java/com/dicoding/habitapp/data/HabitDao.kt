@@ -9,6 +9,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.RawQuery
 import androidx.sqlite.db.SupportSQLiteQuery
+import com.dicoding.habitapp.utils.ONE
 
 //TODO 2 : Define data access object (DAO)
 @Dao
@@ -29,6 +30,6 @@ interface HabitDao {
     @Delete
     fun deleteHabit(habits: Habit)
 
-    @Query("SELECT * FROM habits WHERE priorityLevel = :level")
+    @Query("SELECT * FROM habits WHERE priorityLevel = :level ORDER BY RANDOM() LIMIT $ONE")
     fun getRandomHabitByPriorityLevel(level: String): LiveData<Habit>
 }
